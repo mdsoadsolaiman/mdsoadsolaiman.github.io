@@ -61,7 +61,8 @@ section > h2 { margin-bottom: 24px; padding-bottom: 8px; border-bottom: 1px soli
 .portrait { width: 140px; height: 140px; border-radius: 8px; object-fit: cover; }
 .about h1 { margin-top: -6px; } /* lines the capitals up with the top of the portrait */
 .degree { margin-top: 8px; color: var(--heading); }
-.statement { max-width: 44rem; margin: 16px 0 24px; }
+.statement { max-width: 44rem; margin: 16px 0 0; }
+.about + section { margin-top: 40px; }
 
 /* Research interests */
 .interests { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
@@ -193,6 +194,7 @@ figcaption { max-width: 44rem; margin: 8px auto 0; font-size: .875rem; text-alig
   .menu a { padding: 11px 0; }
   main.wrap { padding-top: 24px; padding-bottom: 40px; }
   section + section { margin-top: 40px; }
+  .about + section { margin-top: 28px; }
   section > h2 { margin-bottom: 16px; }
   .about, .interests, .career, .pair { grid-template-columns: 1fr; }
   .about, .interests { gap: 20px; }
@@ -260,7 +262,7 @@ figcaption { max-width: 44rem; margin: 8px auto 0; font-size: .875rem; text-alig
   .tabbed:not(.show-all) .group, .panel[hidden] { display: block; }
   .tabbed:not(.show-all) .panel + .panel { margin-top: 24px; }
   .foot { margin-top: 16px; padding: 8px 0 0; }
-  section + section { margin-top: 24px; }
+  section + section, .about + section { margin-top: 24px; }
   h1, h2, h3, caption { break-after: avoid; }
   .card, .entries li, figure, tr { break-inside: avoid; }
   .card { padding: 16px; }
