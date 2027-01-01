@@ -244,6 +244,7 @@ figcaption { max-width: 44rem; margin: 8px auto 0; font-size: .875rem; text-alig
   .pager a { padding: 4px 0; }
 }
 
+@media (max-width: 374px) { .menu ul { gap: 0 10px; } .menu a { font-size: .8125rem; } }
 @media (max-width: 374px) { .scores th, .scores td { padding: 7px 2px; } }
 
 /* Print */
