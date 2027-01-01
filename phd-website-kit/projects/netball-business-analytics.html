@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building a Professional Netball Club with Data | Md Soad Solaiman</title>
+<meta name="description" content="A three-stage business analytics case study of market, player and stadium decisions for a professional netball club.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="menu" aria-label="Main">
+  <div class="wrap">
+    <ul>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#projects">Research &amp; Projects</a></li>
+      <li><a href="../index.html#career">Career</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="main" class="wrap">
+<p class="back"><a href="../index.html#netball-business-analytics">Back to projects</a></p>
+<article class="full">
+<p class="methods">Linear Regression&nbsp;· Logistic Regression&nbsp;· Classification Tree&nbsp;· Box–Cox Transformation</p>
+<h1>Building a Professional Netball Club with Data</h1>
+<p class="type"><em>Business analytics: market, player investment and stadium profitability</em></p>
+<p class="links"><a href="https://github.com/mdsoadsolaiman/Advanced-Analytics/tree/main/Business%20Analytics" target="_blank" rel="noopener" aria-label="GitHub: Building a Professional Netball Club with Data">GitHub</a> <a class="long" href="https://mdsoadsolaiman.github.io/Advanced-Analytics/venue-performance/" target="_blank" rel="noopener" aria-label="Exploratory Data Analysis: market report">Exploratory Data Analysis</a> <a class="long" href="https://mdsoadsolaiman.github.io/Advanced-Analytics/player-analysis/" target="_blank" rel="noopener" aria-label="Linear Regression Analysis: players report">Linear Regression Analysis</a> <a class="long" href="https://mdsoadsolaiman.github.io/Advanced-Analytics/stadium-profitability/" target="_blank" rel="noopener" aria-label="Classification Modelling: stadium report">Classification Modelling</a></p>
+<p class="subtitle">A Three-Stage Business Analytics Case Study: Market, Player and Stadium Decisions</p>
+<p class="tools">R&nbsp;· R Markdown&nbsp;· tidyverse&nbsp;· tidymodels&nbsp;· caret&nbsp;· rpart&nbsp;· yardstick&nbsp;· car&nbsp;· vip&nbsp;· kableExtra</p>
+<p class="callout"><strong>Main result:</strong> A proposed French club was predicted to miss a first-season profit with its planned kiosk (41.8% probability). Replacing the kiosk with a bar raised the predicted probability to 54.4%, the best of the three options tested.</p>
+<div class="scroll" role="region" aria-label="Building a Professional Netball Club with Data" tabindex="0">
+<table class="data wide">
+<thead><tr><th scope="col">Stage</th><th scope="col">Business Question</th><th scope="col">Data</th><th scope="col">Method</th><th scope="col">Answer</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>1. Market</strong></th><td>What drives venue income?</td><td>8 teams&nbsp;· 112 team-match records</td><td>Data cleaning&nbsp;· Exploratory analysis</td><td><strong>Winning, not crowd size</strong></td></tr>
+<tr><th scope="row"><strong>2. Players</strong></th><td>Does a higher salary buy better shooting?</td><td>13,996 player-seasons</td><td>Box–Cox&nbsp;· Linear regression</td><td><strong>Strong link for Goal Shooters</strong></td></tr>
+<tr><th scope="row"><strong>3. Stadium</strong></th><td>Will the club's stadium be profitable?</td><td>25,000 club-seasons</td><td>Logistic regression&nbsp;· Classification tree</td><td><strong>Not with a kiosk; more likely with a bar</strong></td></tr>
+</tbody>
+</table>
+</div>
+<h2>Stage 1: What Drives Venue Income?</h2>
+<p class="note"><em>Australia's professional league, used as a model for a French competition.</em></p>
+<div class="scroll">
+<table class="data">
+<thead><tr><th scope="col">Relationship (8 teams)</th><th scope="col" class="r">Correlation (r)</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>Competition points and income per spectator</strong></th><td class="r"><strong>0.94</strong></td></tr>
+<tr><th scope="row">Home attendance and venue income</th><td class="r">0.03</td></tr>
+<tr><th scope="row">Home attendance and competition points</th><td class="r">0.01</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Performance:</strong> The two top teams (46 points each) earned about $100 per spectator, compared with $18 for the bottom team (4 points).</li>
+<li><strong>Home advantage:</strong> There was little evidence of one, with 28 home wins and 26 away wins (p = 0.89).</li>
+</ul>
+<div class="pair">
+<figure><img src="../assets/figures/netball-points-income.png" width="1100" height="688" loading="lazy" alt="Scatter plot for eight teams. Income per spectator rises steadily with final competition points."><figcaption>Competition points and venue income per spectator for the eight teams (r = 0.94).</figcaption></figure>
+<figure><img src="../assets/figures/netball-attendance-income.png" width="1100" height="688" loading="lazy" alt="Scatter plot for eight teams. Venue income shows almost no relationship with total home attendance."><figcaption>Home attendance and venue income for the eight teams (r = 0.03).</figcaption></figure>
+</div>
+<h2>Stage 2: Which Players Are Worth Paying For?</h2>
+<p class="note"><em>Salary, crowd and shooting accuracy, with detailed modelling of 1,350 Goal Shooters.</em></p>
+<div class="scroll">
+<table class="data">
+<thead><tr><th scope="col" class="r">Goal Shooter Salary (AUD)</th><th scope="col" class="r">Predicted Shooting Accuracy</th></tr></thead>
+<tbody>
+<tr><th scope="row">120,000 (standard budget)</th><td class="r">76.6%</td></tr>
+<tr><th scope="row">240,000</th><td class="r">92.1%</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Model fit:</strong> Salary explained 99.6% of the variation in Box–Cox-transformed accuracy (R² = 0.996).</li>
+<li><strong>Position:</strong> Salary rose with average crowd only for Goal Shooters (r = 0.98); for every other position, r was between −0.03 and 0.04.</li>
+<li><strong>Experience:</strong> Salary was unrelated to years of experience (r = 0.01).</li>
+</ul>
+<figure><img src="../assets/figures/netball-salary-accuracy.png" width="1100" height="679" loading="lazy" alt="Scatter plot of shooting accuracy against salary for Goal Shooters. Accuracy rises with salary along a slightly curved line."><figcaption>Goal Shooter salary and shooting accuracy, before the Box–Cox transformation.</figcaption></figure>
+<h2>Stage 3: Will the Stadium Make a Profit?</h2>
+<p class="note"><em>Trained on 18,000 records and tested on 7,000 held-out records.</em></p>
+<div class="scroll" role="region" aria-label="Stage 3: Will the Stadium Make a Profit?" tabindex="0">
+<table class="data wide">
+<thead><tr><th scope="col">Model</th><th scope="col" class="c">ROC-AUC</th><th scope="col" class="c">Accuracy</th><th scope="col" class="c">Sensitivity</th><th scope="col" class="c">Specificity</th><th scope="col" class="c">Precision</th></tr></thead>
+<tbody>
+<tr><th scope="row">Logistic Regression</th><td class="c"><strong>0.753</strong></td><td class="c"><strong>69.0%</strong></td><td class="c"><strong>78.4%</strong></td><td class="c"><strong>55.3%</strong></td><td class="c"><strong>71.9%</strong></td></tr>
+</tbody>
+</table>
+</div>
+<div class="scroll" role="region" aria-label="Stage 3: Will the Stadium Make a Profit?" tabindex="0">
+<table class="data">
+<thead><tr><th scope="col">Café Option</th><th scope="col" class="r">Probability of Profit (Logistic)</th><th scope="col" class="r">Probability of Profit (Tree)</th><th scope="col" class="c">Both Models Predict</th></tr></thead>
+<tbody>
+<tr><th scope="row">Vending machine</th><td class="r">31.7%</td><td class="r">35.5%</td><td class="c">Loss</td></tr>
+<tr><th scope="row">Kiosk (current plan)</th><td class="r">41.8%</td><td class="r">35.5%</td><td class="c">Loss</td></tr>
+<tr class="selected"><th scope="row"><strong>Bar ✓</strong></th><td class="r"><strong>54.4%</strong></td><td class="r"><strong>55.8%</strong></td><td class="c"><strong>Profit</strong></td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Main drivers:</strong> Recent premierships, membership and café type were the most important predictors.</li>
+<li><strong>Stadium condition:</strong> It had no detectable effect on profitability (p = 0.47), so it was dropped from the final model.</li>
+</ul>
+<div class="pair">
+<figure><img src="../assets/figures/netball-roc-curve.png" width="1100" height="679" loading="lazy" alt="ROC curve for predicting a profitable season, clearly above the diagonal chance line."><figcaption>ROC curve of the logistic regression model on the 7,000 test records (AUC 0.753).</figcaption></figure>
+<figure><img src="../assets/figures/netball-variable-importance.png" width="1100" height="679" loading="lazy" alt="Bar chart of classification tree importance. Recent premierships are first, then membership, then café type; average experience is close to zero."><figcaption>Variable importance in the classification tree: premierships (coupe), members, café type (cafe) and average experience (ade).</figcaption></figure>
+</div>
+<h2>Recommendations and Limits</h2>
+<ul>
+<li><strong>Recommendation:</strong> Prioritise team performance, focus higher salaries on proven Goal Shooters, and cost the bar option before committing.</li>
+<li><strong>Limits:</strong> The results are associations, not causal effects. Stage 1 covers only eight teams and includes some synthetic data, Stage 2 has no revenue data, and Stage 3 excludes the cost of converting the café.</li>
+</ul>
+</article>
+<nav class="pager" aria-label="Previous and next project">
+<a class="prev" rel="prev" href="academic-performance-analytics.html"><span>Previous project</span> Statistical Inference and Multiple Regression Analysis of Academic Performance</a>
+</nav>
+</main>
+<footer class="foot"><div class="wrap">© 2027 Md Soad Solaiman</div></footer>
+</body>
+</html>

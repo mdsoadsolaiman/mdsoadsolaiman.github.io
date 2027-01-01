@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handwritten Digit Classification and Clustering | Md Soad Solaiman</title>
+<meta name="description" content="Handwritten digit classification with Logistic Regression and an RBF kernel SVM, and K-Means analysis of handwriting styles.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="menu" aria-label="Main">
+  <div class="wrap">
+    <ul>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#research">Research</a></li>
+      <li><a href="../index.html#publications">Publications</a></li>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="main" class="wrap">
+<p class="back"><a href="../index.html#projects">← Back to projects</a></p>
+<article class="full">
+<h1>Handwritten Digit Classification and Clustering</h1>
+<p class="subtitle">Comparative Evaluation of Logistic Regression and an RBF Kernel SVM, with K-Means Analysis of Handwriting Styles</p>
+<p class="tools">Scikit-learn&nbsp;· SciPy&nbsp;· Pandas&nbsp;· NumPy&nbsp;· Matplotlib&nbsp;· Seaborn</p>
+<p class="table-title"><strong>Five-fold cross-validation performance (100 training images)</strong></p>
+<div class="scroll">
+<table class="tech">
+<thead><tr><th scope="col" class="c">Logistic Regression Macro F1</th><th scope="col" class="c">RBF SVM Macro F1</th></tr></thead>
+<tbody>
+<tr><td class="c"><strong>1.000</strong> (± 0.000)</td><td class="c"><strong>0.970</strong> (± 0.025)</td></tr>
+</tbody>
+</table>
+</div>
+<h2>Technical Implementation</h2>
+<div class="scroll">
+<table class="tech">
+<thead><tr><th scope="col">Component</th><th scope="col">Implementation</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>Problem</strong></th><td>Binary classification&nbsp;· Digit 1 vs digit 7&nbsp;· Unsupervised clustering of digit 7</td></tr>
+<tr><th scope="row"><strong>Dataset</strong></th><td>MNIST subset&nbsp;· 28 × 28 greyscale images&nbsp;· 100 training images (50 per class)&nbsp;· 1,000 further images (100 ones, 900 sevens)</td></tr>
+<tr><th scope="row"><strong>Preprocessing</strong></th><td>Flattening to 784 features&nbsp;· Scaling to [0, 1]&nbsp;· StandardScaler (classification only)</td></tr>
+<tr><th scope="row"><strong>Visualisation</strong></th><td>PCA projection to 2 components</td></tr>
+<tr><th scope="row"><strong>Classifiers</strong></th><td>Logistic Regression&nbsp;· Support Vector Machine with RBF kernel</td></tr>
+<tr><th scope="row"><strong>Optimisation</strong></th><td>Grid search on macro F1&nbsp;· 12 Logistic Regression and 16 SVM configurations</td></tr>
+<tr><th scope="row"><strong>Regularisation</strong></th><td>Logistic Regression: L2, C = 0.1&nbsp;· SVM: C = 10, gamma = 0.001</td></tr>
+<tr><th scope="row"><strong>Clustering</strong></th><td>K-Means on 900 images of digit 7&nbsp;· k = 2 to 99 compared&nbsp;· k = 9 selected</td></tr>
+<tr><th scope="row"><strong>Validation</strong></th><td>Stratified 5-fold cross-validation on the training images</td></tr>
+</tbody>
+</table>
+</div>
+<h2>Model Comparison</h2>
+<div class="scroll" role="region" aria-label="Model Comparison" tabindex="0">
+<table class="wide">
+<thead><tr><th scope="col">Model</th><th scope="col">Best Parameters</th><th scope="col" class="r">Mean CV F1</th><th scope="col" class="r">CV Std.</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>Logistic Regression (L2) ✓</strong></th><td><strong>C = 0.1</strong></td><td class="r"><strong>1.000</strong></td><td class="r"><strong>0.000</strong></td></tr>
+<tr><th scope="row">Logistic Regression (L1)</th><td>C = 1</td><td class="r">0.970</td><td class="r">0.040</td></tr>
+<tr><th scope="row">RBF SVM</th><td>C = 10, gamma = 0.001</td><td class="r">0.970</td><td class="r">0.025</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><em>Best configuration of each model; equal scores were also obtained at higher C values.</em></p>
+<h2>Key Findings</h2>
+<ul>
+<li><strong>Model selection:</strong> L2-regularised Logistic Regression achieved the highest cross-validated macro F1 (1.000), ahead of the RBF SVM (0.970), so a linear boundary was sufficient on this sample.</li>
+<li><strong>Hyperparameter sensitivity:</strong> With C = 10, raising the SVM's gamma from 0.001 to 1 reduced macro F1 from 0.970 to 0.412.</li>
+<li><strong>Handwriting styles:</strong> K-Means with k = 9 produced groups of 71 to 146 images, with centres differing in slant, size and stroke shape.</li>
+<li><strong>Cluster separation:</strong> The silhouette score was highest at k = 2 (0.122) and only 0.073 at k = 9, so the nine styles overlap; k = 9 was chosen for finer detail.</li>
+<li><strong>Limitation:</strong> Classification results come from cross-validation on only 100 images; the classifiers were not evaluated on the held-out images.</li>
+</ul>
+<p class="links"><strong><a href="https://github.com/mdsoadsolaiman/Machine-Learning-and-Deep-Learning-Projects/tree/main/MNIST-Classification" target="_blank" rel="noopener">View on GitHub</a></strong></p>
+</article>
+<nav class="pager" aria-label="Previous and next project">
+<a class="prev" rel="prev" href="netball-business-analytics.html"><span>Previous project</span> Building a Professional Netball Club with Data</a>
+<a class="next" rel="next" href="butterfly-classification.html"><span>Next project</span> Butterfly Image Classification</a>
+</nav>
+</main>
+<footer class="foot"><div class="wrap">© 2027 Md Soad Solaiman</div></footer>
+</body>
+</html>

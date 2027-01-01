@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistical Inference and Multiple Regression Analysis of Academic Performance | Md Soad Solaiman</title>
+<meta name="description" content="A three-stage statistical study of student GPA: exploration, inference and regression.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="menu" aria-label="Main">
+  <div class="wrap">
+    <ul>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#publications">Publications</a></li>
+      <li><a href="../index.html#career">Career</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="main" class="wrap">
+<p class="back"><a href="../index.html#statistics">Back to projects</a></p>
+<article class="full">
+<p class="methods">ANOVA&nbsp;· Tukey HSD&nbsp;· t-test&nbsp;· Chi-squared Test&nbsp;· Multiple Linear Regression</p>
+<h1>Statistical Inference and Multiple Regression Analysis of Academic Performance</h1>
+<p class="type"><em>Statistical inference and regression</em></p>
+<p class="links"><a href="https://github.com/mdsoadsolaiman/Advanced-Analytics/tree/main/Statistical%20Research%20Analytics/Academic%20Performance%20Analytics" target="_blank" rel="noopener" aria-label="GitHub: Statistical Inference and Multiple Regression Analysis of Academic Performance">GitHub</a> <a href="https://mdsoadsolaiman.github.io/Advanced-Analytics/exploratory-analysis/" target="_blank" rel="noopener" aria-label="Exploration report: Statistical Inference and Multiple Regression Analysis of Academic Performance">Exploration report</a> <a href="https://mdsoadsolaiman.github.io/Advanced-Analytics/statistical-inference/" target="_blank" rel="noopener" aria-label="Inference report: Statistical Inference and Multiple Regression Analysis of Academic Performance">Inference report</a> <a href="https://mdsoadsolaiman.github.io/Advanced-Analytics/regression-modelling/" target="_blank" rel="noopener" aria-label="Regression report: Statistical Inference and Multiple Regression Analysis of Academic Performance">Regression report</a></p>
+<p class="subtitle">A Three-Stage Statistical Study: Exploration, Inference and Regression</p>
+<p class="tools">R&nbsp;· Quarto&nbsp;· tidyverse (dplyr, ggplot2, readr)&nbsp;· broom&nbsp;· knitr&nbsp;· kableExtra</p>
+<p class="callout"><strong>Main result:</strong> Five factors explain 94.1% of the variation in GPA, and absences alone explain 84.5%. Each additional absence is associated with a GPA about 0.10 points lower.</p>
+<div class="scroll" role="region" aria-label="Statistical Inference and Multiple Regression Analysis of Academic Performance" tabindex="0">
+<table class="kpi">
+<thead><tr><th scope="col" class="c">Students</th><th scope="col" class="c">Hypothesis Tests</th><th scope="col" class="c">Regression Models</th><th scope="col" class="c">Best Adjusted R²</th><th scope="col" class="c">Residual SE</th></tr></thead>
+<tbody>
+<tr><td class="c"><strong>2,392</strong></td><td class="c"><strong>4</strong></td><td class="c"><strong>3</strong></td><td class="c"><strong>0.941</strong></td><td class="c"><strong>0.223 GPA points</strong></td></tr>
+</tbody>
+</table>
+</div>
+<h2>Study Design</h2>
+<div class="scroll">
+<table class="tech" role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Component</th><th scope="col" role="columnheader">Approach</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader"><strong>Research question</strong></th><td role="cell">Which student characteristics are associated with GPA (0–4 scale), and how strongly?</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><strong>Data</strong></th><td role="cell">2,392 student records&nbsp;· 15 variables&nbsp;· No missing values&nbsp;· Public Kaggle dataset, tagged as synthetic</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><strong>Stage 1: Exploration</strong></th><td role="cell">Distribution of GPA&nbsp;· Normal Q–Q assessment&nbsp;· Normal model compared with observed probabilities</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><strong>Stage 2: Inference</strong></th><td role="cell">One-way ANOVA&nbsp;· Tukey HSD&nbsp;· Pooled t-test&nbsp;· Chi-squared test (α = 0.10)</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><strong>Stage 3: Regression</strong></th><td role="cell">Two simple and one multiple linear regression (α = 0.05)</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><strong>Assumption checks</strong></th><td role="cell">Q–Q, residual, scale–location and leverage plots&nbsp;· Group SD ratios&nbsp;· Expected cell counts</td></tr>
+</tbody>
+</table>
+</div>
+<figure><img src="../assets/figures/gpa-qq-plot.png" width="1100" height="786" loading="lazy" alt="Q–Q plot of student GPA against a normal distribution. The middle follows the line, but both tails depart from it."><figcaption>Normal Q–Q plot of GPA. The points leave the line in both tails.</figcaption></figure>
+<h2>Hypothesis Tests</h2>
+<div class="scroll" role="region" aria-label="Hypothesis Tests" tabindex="0">
+<table class="data wide">
+<thead><tr><th scope="col">Question</th><th scope="col">Test</th><th scope="col" class="r">Result</th><th scope="col" class="r">p-value</th><th scope="col" class="c">Evidence of a Difference or Association</th></tr></thead>
+<tbody>
+<tr><th scope="row">Does mean GPA differ by parental support?</th><td>One-way ANOVA</td><td class="r">F(4, 2387) = 22.72</td><td class="r"><strong>&lt; 0.001</strong></td><td class="c"><strong>Yes</strong></td></tr>
+<tr><th scope="row">Does mean GPA differ by ethnicity?</th><td>One-way ANOVA</td><td class="r">F(3, 2388) = 0.96</td><td class="r">0.412</td><td class="c">No</td></tr>
+<tr><th scope="row">Does mean GPA differ by gender?</th><td>Pooled t-test</td><td class="r">t(2390) = 0.65</td><td class="r">0.514</td><td class="c">No</td></tr>
+<tr><th scope="row">Is parental education associated with grade?</th><td>Chi-squared</td><td class="r">χ²(16) = 14.88</td><td class="r">0.533</td><td class="c">No</td></tr>
+</tbody>
+</table>
+</div>
+<figure><img src="../assets/figures/gpa-by-parental-support.png" width="1100" height="786" loading="lazy" alt="Box plots of GPA for five levels of parental support. The median rises from the lowest to the highest level."><figcaption>GPA by level of parental support.</figcaption></figure>
+<h2>Multiple Regression</h2>
+<div class="scroll" role="region" aria-label="Multiple Regression" tabindex="0">
+<table class="data">
+<thead><tr><th scope="col">Predictor</th><th scope="col" class="r">Adjusted Change in GPA</th><th scope="col" class="c">95% CI</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>Each additional absence</strong></th><td class="r"><strong>−0.099</strong></td><td class="c">−0.100 to −0.098</td></tr>
+<tr><th scope="row">Each additional weekly study hour</th><td class="r">+0.029</td><td class="c">0.028 to 0.031</td></tr>
+<tr><th scope="row">Tutoring (vs none)</th><td class="r">+0.250</td><td class="c">0.230 to 0.269</td></tr>
+<tr><th scope="row">Extracurricular activity (vs none)</th><td class="r">+0.187</td><td class="c">0.169 to 0.206</td></tr>
+<tr><th scope="row">Very high parental support (vs none)</th><td class="r">+0.621</td><td class="c">0.580 to 0.661</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><em>Low, moderate and high parental support: +0.160, +0.306 and +0.457. All coefficients p &lt; 0.001.</em></p>
+<div class="scroll" role="region" aria-label="Multiple Regression" tabindex="0">
+<table class="data">
+<thead><tr><th scope="col">Model</th><th scope="col" class="r">Adjusted R²</th><th scope="col" class="r">Residual SE</th></tr></thead>
+<tbody>
+<tr><th scope="row">Study time only</th><td class="r">0.032</td><td class="r">0.901</td></tr>
+<tr><th scope="row">Absences only</th><td class="r">0.845</td><td class="r">0.360</td></tr>
+<tr class="selected"><th scope="row"><strong>All five factors ✓</strong></th><td class="r"><strong>0.941</strong></td><td class="r"><strong>0.223</strong></td></tr>
+</tbody>
+</table>
+</div>
+<div class="pair">
+<figure><img src="../assets/figures/gpa-adjusted-r-squared.png" width="1100" height="786" loading="lazy" alt="Bar chart of adjusted R squared: 0.032 for study time, 0.845 for absences and 0.941 for all predictors."><figcaption>Adjusted R² of the three regression models, on the data used to build them.</figcaption></figure>
+<figure><img src="../assets/figures/gpa-residuals-fitted.png" width="1100" height="786" loading="lazy" alt="Scatter plot of regression residuals against fitted GPA. Points are spread evenly around zero with a nearly flat trend line."><figcaption>Residuals against fitted values for the multiple regression model. The spread is broadly even, with no clear curve.</figcaption></figure>
+</div>
+<h2>Key Findings</h2>
+<ul>
+<li><strong>Attendance:</strong> Absences had by far the strongest association with GPA (r = −0.92), compared with r = 0.18 for study time.</li>
+<li><strong>Parental support:</strong> Mean GPA rose from 1.54 (no support) to 2.19 (very high support), and 8 of 10 Tukey-adjusted pairwise differences were significant.</li>
+<li><strong>Significance versus size:</strong> Parental support was highly significant but explained only 3.7% of GPA variation on its own (η² = 0.037).</li>
+<li><strong>Normality:</strong> A Normal model overestimated the share of students with a GPA below 2.5 (74.2% vs 70.5% observed), consistent with the tail departures in the Q–Q plot.</li>
+<li><strong>Limitation:</strong> The results are associations, not causal effects, and model fit was assessed only on the data used to build the models.</li>
+</ul>
+<figure><img src="../assets/figures/gpa-study-time-absences.png" width="1100" height="786" loading="lazy" alt="Two scatter plots. GPA rises slightly with weekly study time and falls strongly with the number of absences."><figcaption>GPA against weekly study time (r = 0.179) and absences (r = −0.919).</figcaption></figure>
+</article>
+<nav class="pager" aria-label="Previous and next project">
+<a class="prev" rel="prev" href="sa-rental-market-analytics.html"><span>Previous project</span> Finding Home in South Australia</a>
+<a class="next" rel="next" href="netball-business-analytics.html"><span>Next project</span> Building a Professional Netball Club with Data</a>
+</nav>
+</main>
+<footer class="foot"><div class="wrap">© 2027 Md Soad Solaiman</div></footer>
+</body>
+</html>

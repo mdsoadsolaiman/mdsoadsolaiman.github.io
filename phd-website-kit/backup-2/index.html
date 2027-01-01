@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md Soad Solaiman | Academic Research Profile</title>
+<meta name="description" content="Academic research profile of Md Soad Solaiman, Master of Data Science: AI for housing affordability, machine learning projects, housing research and publications.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="menu" aria-label="Main">
+  <div class="wrap">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#career">Career</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="main" class="wrap">
+<section id="about" class="about" aria-labelledby="name">
+<img class="portrait" src="assets/portrait.jpg" width="140" height="140" alt="Portrait of Md Soad Solaiman">
+<div>
+<h1 id="name">Md Soad Solaiman</h1>
+<p class="degree">Master of Data Science</p>
+<p class="statement">I want to research how artificial intelligence can support fairer and more affordable housing. My study of South Australian rents showed how quickly affordability has changed. I bring experience in deep learning, time-series forecasting and statistical modelling.</p>
+<p><a class="button" href="#contact">Contact</a></p>
+</div>
+</section>
+
+<section id="research" aria-labelledby="h-research">
+<h2 id="h-research">Research Interests</h2>
+<div class="interests">
+<div><h3>AI for housing affordability</h3><p>Predicting rents and identifying where, and for whom, housing stress is growing.</p></div>
+<div><h3>Forecasting housing markets</h3><p>Testing when time-series foundation models can be trusted over conventional methods.</p></div>
+<div><h3>Trustworthy and fair models</h3><p>Clear uncertainty, explainable results and fair outcomes for renters.</p></div>
+</div>
+</section>
+
+<section id="projects" aria-labelledby="h-projects">
+<h2 id="h-projects">Applications of ML and DL</h2>
+<article class="card">
+<p class="methods">Random Forest&nbsp;· Logistic Regression&nbsp;· CNN</p>
+<h3>ECG Heartbeat Classification</h3>
+<p class="type"><em>Multi-class classification</em></p>
+<div class="scroll">
+<table class="tech">
+<thead><tr><th scope="col">Technical component</th><th scope="col">Implementation</th></tr></thead>
+<tbody>
+<tr><th scope="row">Data</th><td>MIT-BIH Arrhythmia Database&nbsp;· 48 recordings&nbsp;· 101,409 beats</td></tr>
+<tr><th scope="row">Models</th><td>Random Forest (300 trees)&nbsp;· Logistic Regression&nbsp;· 1D CNN (ReLU, Softmax)</td></tr>
+<tr><th scope="row">Training</th><td>Class weighting&nbsp;· CNN: Adam, LR 0.001, Dropout 0.3</td></tr>
+<tr><th scope="row">Validation</th><td>Split by recording&nbsp;· 32 train / 8 validation / 8 test</td></tr>
+</tbody>
+</table>
+</div>
+<div class="scroll">
+<table class="scores">
+<caption>Test set scores, Random Forest, macro-averaged</caption>
+<thead><tr><th scope="col">ROC-AUC</th><th scope="col">Accuracy</th><th scope="col">Recall</th><th scope="col">F1-score</th></tr></thead>
+<tbody>
+<tr><td><strong>0.864</strong></td><td><strong>89.2%</strong></td><td><strong>50.0%</strong></td><td><strong>0.498</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p class="key"><strong>Key findings</strong></p>
+<ul>
+<li>Random Forest had the highest test macro F1 (0.498).</li>
+<li>The CNN reached 95.2% test accuracy but detected no supraventricular or fusion beats, so accuracy alone is misleading.</li>
+</ul>
+<p class="tools">TensorFlow/Keras&nbsp;· Scikit-learn&nbsp;· WFDB&nbsp;· SciPy&nbsp;· Pandas&nbsp;· NumPy&nbsp;· Matplotlib</p>
+<p class="links"><a href="projects/heartbeat-classification.html" aria-label="View Research: ECG Heartbeat Classification">View Research →</a> <a href="https://github.com/mdsoadsolaiman/MIT-BIH-Heartbeat-Classification" target="_blank" rel="noopener" aria-label="GitHub: ECG Heartbeat Classification">GitHub ↗</a></p>
+</article>
+<article class="card">
+<p class="methods">MiniResNet&nbsp;· CNN&nbsp;· MLP</p>
+<h3>Blood Cell Image Classification</h3>
+<p class="type"><em>Multi-class image classification</em></p>
+<div class="scroll">
+<table class="tech">
+<thead><tr><th scope="col">Technical component</th><th scope="col">Implementation</th></tr></thead>
+<tbody>
+<tr><th scope="row">Data</th><td>3,200 labelled microscopy images&nbsp;· 8 classes</td></tr>
+<tr><th scope="row">Architecture</th><td>MiniResNet&nbsp;· 4 residual stages&nbsp;· ReLU&nbsp;· Softmax</td></tr>
+<tr><th scope="row">Optimisation</th><td>Class-weighted cross-entropy&nbsp;· AdamW&nbsp;· LR 0.001 with cosine annealing</td></tr>
+<tr><th scope="row">Validation</th><td>Random 80/20 split&nbsp;· 640 validation images</td></tr>
+</tbody>
+</table>
+</div>
+<div class="scroll">
+<table class="scores">
+<caption>Validation set scores, macro-averaged</caption>
+<thead><tr><th scope="col">ROC-AUC</th><th scope="col">Accuracy</th><th scope="col">Recall</th><th scope="col">F1-score</th></tr></thead>
+<tbody>
+<tr><td><strong>0.998</strong></td><td><strong>96.9%</strong></td><td><strong>96.9%</strong></td><td><strong>0.969</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p class="key"><strong>Key findings</strong></p>
+<ul>
+<li>MiniResNet reached 97.7% peak validation accuracy, against 88.1% for the simple CNN and 43.9% for the MLP.</li>
+</ul>
+<p class="tools">PyTorch&nbsp;· Torchvision&nbsp;· Scikit-learn&nbsp;· OpenCV&nbsp;· Pillow&nbsp;· NumPy&nbsp;· Matplotlib</p>
+<p class="links"><a href="projects/blood-cell-classification.html" aria-label="View Research: Blood Cell Image Classification">View Research →</a> <a href="https://github.com/mdsoadsolaiman/Machine-Learning-and-Deep-Learning-Projects/tree/main/Blood-Cell-Classification" target="_blank" rel="noopener" aria-label="GitHub: Blood Cell Image Classification">GitHub ↗</a></p>
+</article>
+<article class="card">
+<p class="methods">Multilayer Perceptron (MLP)</p>
+<h3>Diabetes Prediction with a Neural Network</h3>
+<p class="type"><em>Binary classification</em></p>
+<div class="scroll">
+<table class="tech">
+<thead><tr><th scope="col">Technical component</th><th scope="col">Implementation</th></tr></thead>
+<tbody>
+<tr><th scope="row">Data</th><td>768 observations&nbsp;· 8 clinical features</td></tr>
+<tr><th scope="row">Architecture</th><td>MLP&nbsp;· 8 → 128 → 64 → 1&nbsp;· ReLU&nbsp;· Sigmoid</td></tr>
+<tr><th scope="row">Optimisation</th><td>Weighted BCE&nbsp;· Adam&nbsp;· LR 0.0005&nbsp;· Dropout 0.3</td></tr>
+<tr><th scope="row">Validation</th><td>Stratified 80/20 split&nbsp;· Early stopping&nbsp;· Separate test set</td></tr>
+</tbody>
+</table>
+</div>
+<div class="scroll">
+<table class="scores">
+<caption>Test set scores</caption>
+<thead><tr><th scope="col">ROC-AUC</th><th scope="col">Accuracy</th><th scope="col">Recall</th><th scope="col">F1-score</th></tr></thead>
+<tbody>
+<tr><td><strong>0.843</strong></td><td><strong>72.6%</strong></td><td><strong>71.9%</strong></td><td><strong>0.661</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p class="key"><strong>Key findings</strong></p>
+<ul>
+<li>The three configurations performed similarly (validation AUC 0.861–0.864), so a larger network added little.</li>
+</ul>
+<p class="tools">PyTorch&nbsp;· Scikit-learn&nbsp;· Pandas&nbsp;· NumPy&nbsp;· Matplotlib</p>
+<p class="links"><a href="projects/diabetes-classification.html" aria-label="View Research: Diabetes Prediction with a Neural Network">View Research →</a> <a href="https://github.com/mdsoadsolaiman/Machine-Learning-and-Deep-Learning-Projects/tree/main/Diabetes-MLP-Classification" target="_blank" rel="noopener" aria-label="GitHub: Diabetes Prediction with a Neural Network">GitHub ↗</a></p>
+</article>
+<article class="card">
+<p class="methods">TimesFM&nbsp;· Chronos&nbsp;· SARIMA&nbsp;· LSTM</p>
+<h3>Trustworthy Time-Series Foundation Models</h3>
+<p class="type"><em>Time-series forecasting</em>&nbsp;· Work in progress</p>
+<div class="scroll">
+<table class="tech">
+<thead><tr><th scope="col">Technical component</th><th scope="col">Implementation</th></tr></thead>
+<tbody>
+<tr><th scope="row">Data</th><td>South Australian electricity demand (230,784 half-hours)&nbsp;· Bitcoin daily prices (5,302 days)</td></tr>
+<tr><th scope="row">Models</th><td>TimesFM 2.5&nbsp;· Chronos-Bolt-Tiny&nbsp;· ARIMA family&nbsp;· Prophet&nbsp;· LSTM&nbsp;· Naive methods</td></tr>
+<tr><th scope="row">Validation</th><td>Chronological splits&nbsp;· Diebold–Mariano tests</td></tr>
+</tbody>
+</table>
+</div>
+<div class="scroll">
+<table class="scores">
+<caption>Test set scores, TimesFM, preliminary</caption>
+<thead><tr><th scope="col">Task</th><th scope="col">MAE</th><th scope="col">Rank</th></tr></thead>
+<tbody>
+<tr><th scope="row">Electricity day-ahead</th><td><strong>80.7 MW</strong></td><td><strong>1st of 13</strong></td></tr>
+<tr><th scope="row">Electricity 30-minute</th><td><strong>16.4 MW</strong></td><td><strong>1st of 13</strong></td></tr>
+<tr><th scope="row">Bitcoin</th><td><strong>1,349.9 USD</strong></td><td><strong>6th of 10</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p class="key"><strong>Key findings</strong></p>
+<ul>
+<li>TimesFM cut day-ahead electricity error by 34.3% relative to SARIMA.</li>
+<li>It did not beat the naive forecast on Bitcoin.</li>
+</ul>
+<p class="tools">PyTorch&nbsp;· TensorFlow/Keras&nbsp;· Chronos&nbsp;· TimesFM&nbsp;· Statsmodels&nbsp;· Prophet&nbsp;· Scikit-learn&nbsp;· SciPy&nbsp;· Pandas&nbsp;· NumPy&nbsp;· Matplotlib</p>
+<p class="links"><a href="projects/time-series-foundation-models.html" aria-label="View Research: Trustworthy Time-Series Foundation Models">View Research →</a> <a href="https://github.com/mdsoadsolaiman/Time-Series-Foundation-Models" target="_blank" rel="noopener" aria-label="GitHub: Trustworthy Time-Series Foundation Models">GitHub ↗</a></p>
+</article>
+<article class="card">
+<p class="methods">Convolutional Neural Network (CNN)</p>
+<h3>Butterfly Image Classification</h3>
+<p class="type"><em>Multi-class image classification</em></p>
+<div class="scroll">
+<table class="tech">
+<thead><tr><th scope="col">Technical component</th><th scope="col">Implementation</th></tr></thead>
+<tbody>
+<tr><th scope="row">Data</th><td>113 labelled images&nbsp;· 5 species&nbsp;· 1–38 images per class</td></tr>
+<tr><th scope="row">Architecture</th><td>3 convolution and pooling blocks (16, 32, 64 filters) → Dense 128 → 5&nbsp;· ReLU&nbsp;· Softmax</td></tr>
+<tr><th scope="row">Optimisation</th><td>Cross-entropy&nbsp;· Adam&nbsp;· LR 0.001&nbsp;· Batch size 16&nbsp;· 5 epochs</td></tr>
+<tr><th scope="row">Validation</th><td>Random 70/15/15 split&nbsp;· 79 training / 16 validation / 18 test images</td></tr>
+</tbody>
+</table>
+</div>
+<div class="scroll">
+<table class="scores">
+<caption>Scores of the selected model</caption>
+<thead><tr><th scope="col">Test accuracy</th><th scope="col">Validation accuracy</th></tr></thead>
+<tbody>
+<tr><td><strong>72.2% (13/18)</strong></td><td><strong>93.8% (15/16)</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p class="key"><strong>Key findings</strong></p>
+<ul>
+<li>Adam with LR 0.001 had the highest validation accuracy (93.8%), against 62.5% for SGD.</li>
+<li>With only 18 test images, the results are exploratory.</li>
+</ul>
+<p class="tools">PyTorch&nbsp;· Torchvision&nbsp;· OpenCV&nbsp;· Pillow&nbsp;· Pandas&nbsp;· NumPy&nbsp;· Matplotlib</p>
+<p class="links"><a href="projects/butterfly-classification.html" aria-label="View Research: Butterfly Image Classification">View Research →</a> <a href="https://github.com/mdsoadsolaiman/Machine-Learning-and-Deep-Learning-Projects/tree/main/Butterfly-CNN-Classification" target="_blank" rel="noopener" aria-label="GitHub: Butterfly Image Classification">GitHub ↗</a></p>
+</article>
+<article class="card">
+<p class="methods">Logistic Regression&nbsp;· SVM (RBF)&nbsp;· K-Means&nbsp;· PCA</p>
+<h3>Handwritten Digit Classification and Clustering</h3>
+<p class="type"><em>Binary classification and clustering</em></p>
+<div class="scroll">
+<table class="tech">
+<thead><tr><th scope="col">Technical component</th><th scope="col">Implementation</th></tr></thead>
+<tbody>
+<tr><th scope="row">Data</th><td>MNIST subset&nbsp;· digits 1 and 7&nbsp;· 100 training images&nbsp;· 900 images of digit 7 for clustering</td></tr>
+<tr><th scope="row">Models</th><td>Logistic Regression (L2, C = 0.1)&nbsp;· RBF SVM (C = 10, gamma = 0.001)&nbsp;· K-Means (k = 9)</td></tr>
+<tr><th scope="row">Optimisation</th><td>Grid search on macro F1</td></tr>
+<tr><th scope="row">Validation</th><td>Stratified 5-fold cross-validation</td></tr>
+</tbody>
+</table>
+</div>
+<div class="scroll">
+<table class="scores">
+<caption>Cross-validation macro F1 scores</caption>
+<thead><tr><th scope="col">Logistic Regression</th><th scope="col">RBF SVM</th></tr></thead>
+<tbody>
+<tr><td><strong>1.000</strong></td><td><strong>0.970</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p class="key"><strong>Key findings</strong></p>
+<ul>
+<li>A linear model was sufficient to separate digits 1 and 7 on this small sample.</li>
+<li>K-Means grouped digit 7 by slant, size and stroke shape, but the groups overlap (silhouette 0.073).</li>
+</ul>
+<p class="tools">Scikit-learn&nbsp;· SciPy&nbsp;· Pandas&nbsp;· NumPy&nbsp;· Matplotlib&nbsp;· Seaborn</p>
+<p class="links"><a href="projects/mnist-classification.html" aria-label="View Research: Handwritten Digit Classification and Clustering">View Research →</a> <a href="https://github.com/mdsoadsolaiman/Machine-Learning-and-Deep-Learning-Projects/tree/main/MNIST-Classification" target="_blank" rel="noopener" aria-label="GitHub: Handwritten Digit Classification and Clustering">GitHub ↗</a></p>
+</article>
+</section>
+
+<section id="housing" aria-labelledby="h-housing">
+<h2 id="h-housing">Housing Research</h2>
+<article class="card">
+<p class="methods">Descriptive Statistics&nbsp;· Trend Analysis&nbsp;· Regional Comparison</p>
+<h3>Finding Home in South Australia</h3>
+<p class="type"><em>Statistical analysis of public housing data</em></p>
+<div class="scroll">
+<table class="tech">
+<thead><tr><th scope="col">Technical component</th><th scope="col">Implementation</th></tr></thead>
+<tbody>
+<tr><th scope="row">Data</th><td>SA Government Private Rent Report&nbsp;· 2020–2025&nbsp;· 12 regions</td></tr>
+<tr><th scope="row">Method</th><td>Trend and regional comparison&nbsp;· Rent above 30% of income counts as stress</td></tr>
+<tr><th scope="row">Outputs</th><td>Quarto report&nbsp;· Interactive Shiny calculator</td></tr>
+</tbody>
+</table>
+</div>
+<div class="scroll">
+<table class="scores">
+<caption>Median weekly rent, South Australia</caption>
+<thead><tr><th scope="col">2020</th><th scope="col">2023</th><th scope="col">2025</th><th scope="col">Change</th></tr></thead>
+<tbody>
+<tr><td><strong>$345</strong></td><td><strong>$479</strong></td><td><strong>$550</strong></td><td><strong>+59.4%</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p class="key"><strong>Key findings</strong></p>
+<ul>
+<li>On an assumed income of $800 a week, no typical metro rental was affordable alone in 2025.</li>
+<li>A three-bedroom home shared by three was affordable in all 12 regions.</li>
+</ul>
+<p class="tools">R&nbsp;· Quarto&nbsp;· Shiny&nbsp;· tidyverse&nbsp;· plotly&nbsp;· patchwork&nbsp;· sf&nbsp;· ozmaps&nbsp;· readxl&nbsp;· kableExtra</p>
+<p class="links"><a href="projects/sa-rental-market-analytics.html" aria-label="View Research: Finding Home in South Australia">View Research →</a> <a href="https://github.com/mdsoadsolaiman/Advanced-Analytics/tree/main/Public%20Data%20Analytics/South%20Australia%20Rental%20Market%20Analytics%20for%20International%20Students" target="_blank" rel="noopener" aria-label="GitHub: Finding Home in South Australia">GitHub ↗</a> <a href="https://sa-rental-market.netlify.app" target="_blank" rel="noopener" aria-label="Full report: Finding Home in South Australia">Full report ↗</a> <a href="https://drsoso.shinyapps.io/my_shiny_app/" target="_blank" rel="noopener" aria-label="Calculator: Finding Home in South Australia">Calculator ↗</a> <a href="https://data.sa.gov.au/data/dataset/private-rent-report" target="_blank" rel="noopener" aria-label="Data source: Finding Home in South Australia">Data source ↗</a></p>
+</article>
+</section>
+
+<section id="statistics" aria-labelledby="h-statistics">
+<h2 id="h-statistics">Statistical Projects in R</h2>
+<article class="card">
+<p class="methods">ANOVA&nbsp;· Tukey HSD&nbsp;· t-test&nbsp;· Chi-squared Test&nbsp;· Multiple Linear Regression</p>
+<h3>Statistical Inference and Multiple Regression Analysis of Academic Performance</h3>
+<p class="type"><em>Statistical inference and regression</em></p>
+<div class="scroll">
+<table class="tech">
+<thead><tr><th scope="col">Technical component</th><th scope="col">Implementation</th></tr></thead>
+<tbody>
+<tr><th scope="row">Data</th><td>2,392 student records&nbsp;· 15 variables&nbsp;· Public Kaggle dataset, tagged as synthetic</td></tr>
+<tr><th scope="row">Exploration</th><td>GPA distribution&nbsp;· Normal Q–Q assessment</td></tr>
+<tr><th scope="row">Inference</th><td>One-way ANOVA&nbsp;· Tukey HSD&nbsp;· Pooled t-test&nbsp;· Chi-squared test</td></tr>
+<tr><th scope="row">Regression</th><td>Two simple models and one multiple linear regression</td></tr>
+</tbody>
+</table>
+</div>
+<div class="scroll">
+<table class="scores">
+<caption>Results, multiple regression</caption>
+<thead><tr><th scope="col">Adjusted R²</th><th scope="col">Residual SE</th><th scope="col">Absences-only adjusted R²</th></tr></thead>
+<tbody>
+<tr><td><strong>0.941</strong></td><td><strong>0.223 GPA points</strong></td><td><strong>0.845</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p class="key"><strong>Key findings</strong></p>
+<ul>
+<li>Five factors explain 94.1% of the variation in GPA.</li>
+<li>Each additional absence is associated with a GPA about 0.10 points lower.</li>
+<li>Mean GPA did not differ significantly by gender (p = 0.514) or ethnicity (p = 0.412).</li>
+</ul>
+<p class="tools">R&nbsp;· Quarto&nbsp;· tidyverse (dplyr, ggplot2, readr)&nbsp;· broom&nbsp;· knitr&nbsp;· kableExtra</p>
+<p class="links"><a href="projects/academic-performance-analytics.html" aria-label="View Research: Statistical Inference and Multiple Regression Analysis of Academic Performance">View Research →</a> <a href="https://github.com/mdsoadsolaiman/Advanced-Analytics/tree/main/Statistical%20Research%20Analytics/Academic%20Performance%20Analytics" target="_blank" rel="noopener" aria-label="GitHub: Statistical Inference and Multiple Regression Analysis of Academic Performance">GitHub ↗</a> <a href="https://mdsoadsolaiman.github.io/Advanced-Analytics/exploratory-analysis/" target="_blank" rel="noopener" aria-label="Exploration report: Statistical Inference and Multiple Regression Analysis of Academic Performance">Exploration report ↗</a> <a href="https://mdsoadsolaiman.github.io/Advanced-Analytics/statistical-inference/" target="_blank" rel="noopener" aria-label="Inference report: Statistical Inference and Multiple Regression Analysis of Academic Performance">Inference report ↗</a> <a href="https://mdsoadsolaiman.github.io/Advanced-Analytics/regression-modelling/" target="_blank" rel="noopener" aria-label="Regression report: Statistical Inference and Multiple Regression Analysis of Academic Performance">Regression report ↗</a></p>
+</article>
+<article class="card">
+<p class="methods">Linear Regression&nbsp;· Logistic Regression&nbsp;· Classification Tree&nbsp;· Box–Cox Transformation</p>
+<h3>Building a Professional Netball Club with Data</h3>
+<p class="type"><em>Business analytics: market, player investment and stadium profitability</em></p>
+<div class="scroll">
+<table class="tech">
+<thead><tr><th scope="col">Technical component</th><th scope="col">Implementation</th></tr></thead>
+<tbody>
+<tr><th scope="row">Data</th><td>112 team-match records&nbsp;· 13,996 player-seasons&nbsp;· 25,000 club-seasons</td></tr>
+<tr><th scope="row">Stage 1, Market</th><td>Exploratory analysis of venue income</td></tr>
+<tr><th scope="row">Stage 2, Players</th><td>Box–Cox transformation and linear regression of shooting accuracy on salary</td></tr>
+<tr><th scope="row">Stage 3, Stadium</th><td>Logistic regression and classification tree&nbsp;· 18,000 training / 7,000 test records</td></tr>
+</tbody>
+</table>
+</div>
+<div class="scroll">
+<table class="scores">
+<caption>Stage 3 scores, test set, logistic regression</caption>
+<thead><tr><th scope="col">ROC-AUC</th><th scope="col">Accuracy</th><th scope="col">Sensitivity</th><th scope="col">Specificity</th></tr></thead>
+<tbody>
+<tr><td><strong>0.753</strong></td><td><strong>69.0%</strong></td><td><strong>78.4%</strong></td><td><strong>55.3%</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p class="key"><strong>Key findings</strong></p>
+<ul>
+<li>Competition points were strongly correlated with income per spectator (r = 0.94, 8 teams).</li>
+<li>Replacing the planned kiosk with a bar raised the predicted probability of a first-season profit from 41.8% to 54.4%.</li>
+</ul>
+<p class="tools">R&nbsp;· R Markdown&nbsp;· tidyverse&nbsp;· tidymodels&nbsp;· caret&nbsp;· rpart&nbsp;· yardstick&nbsp;· car&nbsp;· vip&nbsp;· kableExtra</p>
+<p class="links"><a href="projects/netball-business-analytics.html" aria-label="View Research: Building a Professional Netball Club with Data">View Research →</a> <a href="https://github.com/mdsoadsolaiman/Advanced-Analytics/tree/main/Business%20Analytics" target="_blank" rel="noopener" aria-label="GitHub: Building a Professional Netball Club with Data">GitHub ↗</a> <a href="https://mdsoadsolaiman.github.io/Advanced-Analytics/venue-performance/" target="_blank" rel="noopener" aria-label="Market report: Building a Professional Netball Club with Data">Market report ↗</a> <a href="https://mdsoadsolaiman.github.io/Advanced-Analytics/player-analysis/" target="_blank" rel="noopener" aria-label="Players report: Building a Professional Netball Club with Data">Players report ↗</a> <a href="https://mdsoadsolaiman.github.io/Advanced-Analytics/stadium-profitability/" target="_blank" rel="noopener" aria-label="Stadium report: Building a Professional Netball Club with Data">Stadium report ↗</a></p>
+</article>
+</section>
+
+<section id="publications" aria-labelledby="h-publications">
+<h2 id="h-publications">Publications</h2>
+<article class="pub">
+<h3>Effect of Cutting Parameters on Performance of CNC Hot Wire Styrofoam Cutting Machine</h3>
+<p class="line"><strong>Md. Soad Solaiman</strong>, Md. Sakibul Islam Sakib, Adib Bin Rashid, Rakibul Hassan, Ibrahim Kholil, Md. Arifur Rahman Mili</p>
+<p class="line"><em>7th IEOM Bangladesh International Conference on Industrial Engineering and Operations Management</em>, 2024</p>
+<p class="line"><strong>First author&nbsp;· 2nd Place, IEOM Undergraduate Student Paper Competition (sponsored by Siemens)</strong></p>
+<p>Analyses how wire current, kerf (cut) width, cutting time and temperature relate, to find the best settings for accurate, consistent foam cutting.</p>
+<p class="links"><a href="https://index.ieomsociety.org/index.cfm/item/55284" target="_blank" rel="noopener" aria-label="Publication: Effect of Cutting Parameters on Performance of CNC Hot Wire Styrofoam Cutting Machine">Publication ↗</a> <a href="https://ieomsociety.org/proceedings/bangladesh2024/50.pdf" target="_blank" rel="noopener" aria-label="PDF: Effect of Cutting Parameters on Performance of CNC Hot Wire Styrofoam Cutting Machine">PDF ↗</a> <a href="https://doi.org/10.46254/BA07.20240050" target="_blank" rel="noopener" aria-label="DOI: Effect of Cutting Parameters on Performance of CNC Hot Wire Styrofoam Cutting Machine">DOI ↗</a></p>
+</article>
+<article class="pub">
+<h3>Optimization of Inbound Logistics of Automobile Industry Using FlexSim</h3>
+<p class="line">Akter Mahmud Shihab Mahin, <strong>Md. Soad Solaiman</strong>, Basit Shahriar</p>
+<p class="line"><em>7th IEOM Bangladesh International Conference on Industrial Engineering and Operations Management</em>, 2024</p>
+<p class="line">Co-author and oral presenter</p>
+<p>Simulates car coating and assembly as separate and combined plants: combining them cut the time to produce 500 cars from 73.38 to 35 hours and raised machine efficiency from 73.24% to 85.26%, while yield fell from 98.62% to 93.96%.</p>
+<p class="links"><a href="https://index.ieomsociety.org/index.cfm/item/55433" target="_blank" rel="noopener" aria-label="Publication: Optimization of Inbound Logistics of Automobile Industry Using FlexSim">Publication ↗</a> <a href="https://ieomsociety.org/proceedings/bangladesh2024/83.pdf" target="_blank" rel="noopener" aria-label="PDF: Optimization of Inbound Logistics of Automobile Industry Using FlexSim">PDF ↗</a> <a href="https://doi.org/10.46254/BA07.20240083" target="_blank" rel="noopener" aria-label="DOI: Optimization of Inbound Logistics of Automobile Industry Using FlexSim">DOI ↗</a> <a href="https://github.com/mdsoadsolaiman/flexsim-production-system-optimization" target="_blank" rel="noopener" aria-label="GitHub: Optimization of Inbound Logistics of Automobile Industry Using FlexSim">GitHub ↗</a></p>
+</article>
+</section>
+
+<section id="career" aria-labelledby="h-career">
+<h2 id="h-career">Career</h2>
+<div class="career">
+<div>
+<h3>Education</h3>
+<ul class="entries">
+<li><p><strong>Master of Data Science</strong></p><p>Adelaide University</p><p class="when">Jan 2025 – Nov 2026&nbsp;· GPA 6.38 / 7.0</p></li>
+<li><p><strong>B.Sc. Industrial &amp; Production Engineering</strong></p><p>MIST, Bangladesh</p><p class="when">Jan 2020 – Mar 2024&nbsp;· CGPA 3.69 / 4.00</p></li>
+</ul>
+</div>
+<div>
+<h3>Experience</h3>
+<ul class="entries">
+<li><p><strong>Junior Research Assistant</strong></p><p>Eco Tech Research Lab, Bangladesh</p><p class="when">Jun – Dec 2024</p><p>Studied how cutting parameters affect CNC hot wire cutter performance; first author of the resulting award-winning IEOM paper.</p></li>
+<li><p><strong>Assistant Engineer, Business Operations &amp; Development</strong></p><p>Anwar Group of Industries, Bangladesh</p><p class="when">Feb – Dec 2024</p><p>Supported business operations and process-development initiatives across manufacturing units, applying industrial engineering methods to operational problems.</p></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="expertise" aria-labelledby="h-expertise">
+<h2 id="h-expertise">Technical Expertise</h2>
+<div class="scroll">
+<table class="skills">
+<thead><tr><th scope="col">Area</th><th scope="col">Skills and tools</th></tr></thead>
+<tbody>
+<tr><th scope="row">Machine learning and deep learning</th><td>PyTorch, TensorFlow/Keras, Scikit-learn&nbsp;· CNN, ResNet, MLP, LSTM, Random Forest, SVM</td></tr>
+<tr><th scope="row">Time-series forecasting</th><td>Chronos, TimesFM, ARIMA/SARIMA, Prophet, exponential smoothing</td></tr>
+<tr><th scope="row">Statistics</th><td>Hypothesis testing, ANOVA, linear and logistic regression, model diagnostics</td></tr>
+<tr><th scope="row">Signal and image data</th><td>ECG filtering and feature extraction (WFDB, SciPy), microscopy images, OpenCV, augmentation</td></tr>
+<tr><th scope="row">Simulation and optimisation</th><td>FlexSim, discrete-event simulation, bottleneck analysis</td></tr>
+<tr><th scope="row">Programming and reporting</th><td>Python, R, tidyverse, Quarto, R Shiny, Git/GitHub</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="contact" aria-labelledby="h-contact">
+<h2 id="h-contact">Contact</h2>
+<ul class="contact">
+<li>Email: <a href="mailto:soadsolaiman28@gmail.com">soadsolaiman28@gmail.com</a></li>
+<li>Mobile: <a href="tel:+61480653482">+61 480 653 482</a></li>
+<li><a href="https://www.linkedin.com/in/md-soad-solaiman" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+<li><a href="https://github.com/mdsoadsolaiman" target="_blank" rel="noopener">GitHub ↗</a></li>
+<li><a href="assets/Md_Soad_Solaiman_CV.pdf" download>Download CV</a></li>
+</ul>
+</section>
+</main>
+<footer class="foot"><div class="wrap">© 2027 Md Soad Solaiman</div></footer>
+</body>
+</html>

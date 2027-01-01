@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding Home in South Australia | Md Soad Solaiman</title>
+<meta name="description" content="Rental affordability for international students in South Australia, 2020–2025: rent trends, regions and housing stress.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="menu" aria-label="Main">
+  <div class="wrap">
+    <ul>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#publications">Publications</a></li>
+      <li><a href="../index.html#career">Career</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="main" class="wrap">
+<p class="back"><a href="../index.html#housing">Back to projects</a></p>
+<article class="full">
+<p class="methods">Descriptive Statistics&nbsp;· Trend Analysis&nbsp;· Regional Comparison</p>
+<h1>Finding Home in South Australia</h1>
+<p class="type"><em>Statistical analysis of public housing data</em></p>
+<p class="links"><a href="https://github.com/mdsoadsolaiman/Advanced-Analytics/tree/main/Public%20Data%20Analytics/South%20Australia%20Rental%20Market%20Analytics%20for%20International%20Students" target="_blank" rel="noopener" aria-label="GitHub: Finding Home in South Australia">GitHub</a> <a href="https://sa-rental-market.netlify.app" target="_blank" rel="noopener" aria-label="Full report: Finding Home in South Australia">Full report</a> <a href="https://drsoso.shinyapps.io/my_shiny_app/" target="_blank" rel="noopener" aria-label="Calculator: Finding Home in South Australia">Calculator</a> <a href="https://data.sa.gov.au/data/dataset/private-rent-report" target="_blank" rel="noopener" aria-label="Data source: Finding Home in South Australia">Data source</a></p>
+<p class="subtitle">Rental Affordability for International Students, 2020–2025</p>
+<p class="tools">R&nbsp;· Quarto&nbsp;· Shiny&nbsp;· tidyverse&nbsp;· plotly&nbsp;· patchwork&nbsp;· sf&nbsp;· ozmaps&nbsp;· readxl&nbsp;· kableExtra</p>
+<h2>Overview</h2>
+<div class="scroll" role="region" aria-label="Finding Home in South Australia" tabindex="0">
+<table class="kpi">
+<thead><tr><th scope="col" class="c">Median Rent, 2020</th><th scope="col" class="c">Median Rent, 2025</th><th scope="col" class="c">Growth</th><th scope="col" class="c">Regions</th></tr></thead>
+<tbody>
+<tr><td class="c"><strong>$345 a week</strong></td><td class="c"><strong>$550 a week</strong></td><td class="c"><strong>+59.4%</strong></td><td class="c"><strong>12</strong></td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Question:</strong> Where, and in what type of home, can a student rent without housing stress (rent above 30% of income)?</li>
+<li><strong>Data:</strong> SA Government Private Rent Report&nbsp;· About 76,500 rental bonds</li>
+<li><strong>Finding:</strong> On an assumed income of $800 a week, no typical metro rental was affordable alone in 2025, but a three-bedroom home shared by three was affordable in all 12 regions.</li>
+</ul>
+<h2>Technical Implementation</h2>
+<div class="scroll">
+<table class="tech" role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Technical component</th><th scope="col" role="columnheader">Implementation</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader">Data</th><td role="cell">SA Government Private Rent Report&nbsp;· 2020–2025&nbsp;· 12 regions</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Method</th><td role="cell">Trend and regional comparison&nbsp;· Rent above 30% of income counts as stress</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Outputs</th><td role="cell">Quarto report&nbsp;· Interactive Shiny calculator</td></tr>
+</tbody>
+</table>
+</div>
+<h2>Rent Trend</h2>
+<div class="scroll">
+<table class="scores">
+<caption>Median weekly rent, South Australia</caption>
+<thead><tr><th scope="col">2020</th><th scope="col">2023</th><th scope="col">2025</th><th scope="col">Change</th></tr></thead>
+<tbody>
+<tr><td><strong>$345</strong></td><td><strong>$479</strong></td><td><strong>$550</strong></td><td><strong>+59.4%</strong></td></tr>
+</tbody>
+</table>
+</div>
+<div class="pair">
+<figure><img src="../assets/figures/sa-rent-trend.png" width="1100" height="611" loading="lazy" alt="Bar chart of median weekly rent in South Australia rising every year, from $345 in 2020 to $479 in 2023 and $550 in 2025."><figcaption>Median weekly rent across South Australia, 2020–2025, with yearly growth. Source: SA Government Private Rent Report.</figcaption></figure>
+<figure><img src="../assets/figures/sa-metro-regional-rent.png" width="1100" height="611" loading="lazy" alt="Grouped bar chart of median weekly rent, 2020 to 2025. Metro rises from $360 to $580 and the rest of the state from $280 to $450."><figcaption>Median weekly rent in metro Adelaide and the rest of the state, with yearly growth. Source: SA Government Private Rent Report.</figcaption></figure>
+</div>
+<figure class="wide"><img src="../assets/figures/sa-rent-by-region-2025.png" width="1700" height="1133" loading="lazy" alt="Small bar charts of 2025 rent by region, number of bedrooms and dwelling type. Eastern Adelaide is the most expensive, at $690 and $695 for three bedrooms."><figcaption>Median weekly rent in 2025 for two- and three-bedroom flats and houses, in eight of the regions. Source: SA Government Private Rent Report.</figcaption></figure>
+<h2>Affordability</h2>
+<ul>
+<li>On an assumed income of $800 a week, no typical metro rental was affordable alone in 2025.</li>
+<li>A three-bedroom home shared by three was affordable in all 12 regions.</li>
+</ul>
+<figure class="wide"><img src="../assets/figures/sa-rent-share-of-income.png" width="1700" height="1082" loading="lazy" alt="Bar charts of rent as a share of income by region. Every region is above the 30% stress line when renting alone, and metro areas range from 57% to 85%."><figcaption>Rent as a share of an assumed income of $800 a week, 2025. Above 30% counts as housing stress. Source: SA Government Private Rent Report.</figcaption></figure>
+<figure class="wide"><img src="../assets/figures/sa-rent-per-person-sharing.png" width="1700" height="1275" loading="lazy" alt="Dot charts of weekly rent per person by region for two people sharing two bedrooms and three people sharing three bedrooms. All three-bedroom values are below the $240 threshold."><figcaption>Weekly rent per person when sharing, 2025. Shared by three, a three-bedroom home is below the $240 stress threshold in all 12 regions. Source: SA Government Private Rent Report.</figcaption></figure>
+</article>
+<nav class="pager" aria-label="Previous and next project">
+<a class="prev" rel="prev" href="time-series-foundation-models.html"><span>Previous project</span> Trustworthy Time-Series Foundation Models</a>
+<a class="next" rel="next" href="academic-performance-analytics.html"><span>Next project</span> Statistical Inference and Multiple Regression Analysis of Academic Performance</a>
+</nav>
+</main>
+<footer class="foot"><div class="wrap">© 2027 Md Soad Solaiman</div></footer>
+</body>
+</html>

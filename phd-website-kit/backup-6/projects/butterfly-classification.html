@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Butterfly Image Classification | Md Soad Solaiman</title>
+<meta name="description" content="Butterfly image classification: a comparative evaluation of optimiser configurations for a compact CNN.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="menu" aria-label="Main">
+  <div class="wrap">
+    <ul>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#publications">Publications</a></li>
+      <li><a href="../index.html#career">Career</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="main" class="wrap">
+<p class="back"><a href="../index.html#butterfly-classification">Back to projects</a></p>
+<article class="full">
+<p class="methods">Convolutional Neural Network (CNN)</p>
+<h1>Butterfly Image Classification</h1>
+<p class="type"><em>Multi-class image classification</em></p>
+<p class="links"><a href="https://github.com/mdsoadsolaiman/Machine-Learning-and-Deep-Learning-Projects/tree/main/Butterfly-CNN-Classification" target="_blank" rel="noopener" aria-label="GitHub: Butterfly Image Classification">GitHub</a></p>
+<p class="subtitle">Comparative Evaluation of Optimiser Configurations for a Compact CNN</p>
+<p class="tools">PyTorch&nbsp;· Torchvision&nbsp;· OpenCV&nbsp;· Pillow&nbsp;· Pandas&nbsp;· NumPy&nbsp;· Matplotlib</p>
+<p class="table-title"><strong>Performance of the selected model (Adam, LR 0.001)</strong></p>
+<div class="scroll" role="region" aria-label="Performance of the selected model (Adam, LR 0.001)" tabindex="0">
+<table class="data">
+<thead><tr><th scope="col">Model</th><th scope="col" class="c">Test Accuracy</th><th scope="col" class="c">Validation Accuracy</th><th scope="col" class="c">Training Accuracy</th></tr></thead>
+<tbody>
+<tr><th scope="row">CNN, Adam, LR 0.001</th><td class="c"><strong>72.2%</strong> (13/18)</td><td class="c"><strong>93.8%</strong> (15/16)</td><td class="c"><strong>83.5%</strong> (66/79)</td></tr>
+</tbody>
+</table>
+</div>
+<h2>Technical Implementation</h2>
+<div class="scroll">
+<table class="tech" role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Component</th><th scope="col" role="columnheader">Implementation</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader"><strong>Problem</strong></th><td role="cell">5-class image classification&nbsp;· Atala, gold banded, mourning cloak, sleepy orange, sootywing</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><strong>Dataset</strong></th><td role="cell">113 labelled images after cleaning (120 before)&nbsp;· 1–38 images per class</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><strong>Preprocessing</strong></th><td role="cell">Removal of unlabelled, black and unreadable images&nbsp;· Resize to 64 × 64&nbsp;· Scaling to [0, 1]</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><strong>Augmentation</strong></th><td role="cell">Horizontal flip&nbsp;· Rotation (±20°)&nbsp;· Training set only</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><strong>Architecture</strong></th><td role="cell">CNN, trained from scratch&nbsp;· 3 × [3×3 Conv + max pooling] (16, 32, 64 filters) → Dense 128 → 5</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><strong>Activation</strong></th><td role="cell">ReLU (hidden)&nbsp;· Softmax (output, applied within the loss)</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><strong>Optimisation</strong></th><td role="cell">Cross-entropy&nbsp;· SGD with momentum (0.9) and Adam compared</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><strong>Training</strong></th><td role="cell">Batch size 16&nbsp;· 5 epochs</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><strong>Validation</strong></th><td role="cell">Random 70/15/15 split&nbsp;· 79 training / 16 validation / 18 test images</td></tr>
+</tbody>
+</table>
+</div>
+<figure><img src="../assets/figures/butterfly-class-distribution.png" width="1100" height="619" loading="lazy" alt="Bar chart of images per butterfly species: mourning cloak 38, sleepy orange 37, atala 35, sootywing 2 and gold banded 1."><figcaption>Number of images in each class after cleaning (113 in total).</figcaption></figure>
+<h2>Optimiser Comparison</h2>
+<div class="scroll" role="region" aria-label="Optimiser Comparison" tabindex="0">
+<table class="data wide">
+<thead><tr><th scope="col">Optimiser</th><th scope="col" class="r">Learning Rate</th><th scope="col" class="r">Train Accuracy</th><th scope="col" class="r">Val. Accuracy</th><th scope="col" class="r">Val. Loss</th></tr></thead>
+<tbody>
+<tr><th scope="row">SGD (momentum 0.9)</th><td class="r">0.01</td><td class="r">29.1%</td><td class="r">62.5%</td><td class="r">1.076</td></tr>
+<tr class="selected"><th scope="row"><strong>Adam ✓</strong></th><td class="r"><strong>0.001</strong></td><td class="r"><strong>83.5%</strong></td><td class="r"><strong>93.8%</strong></td><td class="r"><strong>0.577</strong></td></tr>
+<tr><th scope="row">Adam</th><td class="r">0.0005</td><td class="r">70.9%</td><td class="r">68.8%</td><td class="r">0.779</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note"><em>Values after the final epoch.</em></p>
+<figure><img src="../assets/figures/butterfly-optimiser-comparison.png" width="1100" height="619" loading="lazy" alt="Bar chart of validation accuracy: 62.5% for SGD, 93.75% for Adam with learning rate 0.001 and 68.75% for Adam with learning rate 0.0005."><figcaption>Final validation accuracy (%) for the three optimiser settings.</figcaption></figure>
+<figure class="wide"><img src="../assets/figures/butterfly-training-curves.png" width="1700" height="680" loading="lazy" alt="Three line charts of training and validation accuracy over five epochs. Adam with learning rate 0.001 improves the most and ends highest."><figcaption>Training and validation accuracy (%) over five epochs for the three optimiser settings.</figcaption></figure>
+<h2>Key Findings</h2>
+<ul>
+<li><strong>Model selection:</strong> Adam with a learning rate of 0.001 achieved the highest validation accuracy (93.8%) and the lowest validation loss (0.577).</li>
+<li><strong>Learning rate:</strong> Halving Adam's learning rate to 0.0005 gave a final validation accuracy of 68.8%, 25 percentage points lower.</li>
+<li><strong>Generalisation:</strong> Accuracy fell from 93.8% on validation data to 72.2% on the test set, although each set has fewer than 20 images.</li>
+<li><strong>Class imbalance:</strong> Three species account for 110 of the 113 images; sootywing has two and gold banded has one, so performance on these two classes cannot be assessed reliably.</li>
+<li><strong>Limitation:</strong> Results come from one run on a very small dataset and are exploratory; one validation image changes accuracy by 6.3 percentage points.</li>
+</ul>
+</article>
+<nav class="pager" aria-label="Previous and next project">
+<a class="prev" rel="prev" href="diabetes-classification.html"><span>Previous project</span> Diabetes Prediction with a Neural Network</a>
+<a class="next" rel="next" href="mnist-classification.html"><span>Next project</span> Handwritten Digit Classification and Clustering</a>
+</nav>
+</main>
+<footer class="foot"><div class="wrap">© 2027 Md Soad Solaiman</div></footer>
+</body>
+</html>

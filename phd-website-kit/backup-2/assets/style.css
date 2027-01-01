@@ -1,0 +1,180 @@
+/* Shared styles for the home page and all project pages.
+   Spacing steps: 8, 16, 24, 32, 64px. */
+@font-face { font-family: "Inter"; src: url("fonts/inter.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter-italic.woff2") format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter-symbols.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+2190-2199, U+2713, U+2264, U+03B1, U+03B7, U+03C7; }
+@font-face { font-family: "Source Serif 4"; src: url("fonts/source-serif-4.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --page: #FAFAF8;
+  --card: #FFFFFF;
+  --heading: #172A46;
+  --text: #374151;
+  --accent: #2456A6;
+  --border: #DDE1E7;
+  --table-head: #F3F5F8;
+  --measure: 39rem; /* about 75 characters */
+  color-scheme: light;
+}
+
+/* Base */
+* { box-sizing: border-box; }
+html { scroll-padding-top: 56px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--text); font: 400 1rem/1.65 "Inter", Arial, sans-serif; overflow-wrap: break-word; }
+.wrap { max-width: 1148px; margin: 0 auto; padding: 0 24px; } /* 1100px of content */
+h1, h2, h3 { margin: 0; color: var(--heading); font-family: "Source Serif 4", Georgia, serif; font-weight: 600; line-height: 1.25; }
+h1 { font-size: 2.375rem; }
+h2 { font-size: 1.6875rem; }
+h3 { font-size: 1.25rem; }
+p { margin: 0; max-width: var(--measure); }
+strong { color: var(--heading); font-weight: 600; }
+a { color: var(--accent); text-decoration: none; text-underline-offset: 3px; }
+a:hover { text-decoration: underline; }
+a:focus-visible, [tabindex]:focus-visible, .scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+img { display: block; max-width: 100%; height: auto; }
+.skip { position: absolute; left: -999px; top: 0; z-index: 3; padding: 8px 16px; background: var(--card); }
+.skip:focus { left: 0; }
+
+/* Menu */
+.menu { position: sticky; top: 0; z-index: 2; background: var(--page); border-bottom: 1px solid var(--border); font-size: .9375rem; }
+.menu ul { display: flex; gap: 0 32px; margin: 0; padding: 0; list-style: none; }
+.menu a { display: block; padding: 8px 0; color: var(--text); }
+.menu a:hover { color: var(--accent); }
+
+/* Sections */
+main.wrap { padding-top: 32px; padding-bottom: 64px; }
+section { scroll-margin-top: 16px; }
+section + section { margin-top: 64px; }
+section > h2 { margin-bottom: 24px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+
+/* About me */
+.about { display: grid; grid-template-columns: 140px 1fr; gap: 32px; align-items: start; }
+.portrait { width: 140px; height: 140px; border-radius: 8px; object-fit: cover; }
+.about h1 { margin-top: -6px; } /* lines the capitals up with the top of the portrait */
+.degree { margin-top: 8px; color: var(--heading); }
+.statement { max-width: 44rem; margin: 16px 0 24px; }
+.button { display: inline-block; padding: 7px 20px; border: 1px solid var(--accent); border-radius: 4px; }
+.button:hover { border-color: var(--heading); color: var(--heading); text-decoration: none; }
+
+/* Research interests */
+.interests { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.interests p { margin-top: 8px; }
+
+/* Publications */
+.pub + .pub { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+.pub p { margin-top: 8px; }
+.pub .line { max-width: none; }
+
+/* Project cards: one full-width column */
+.card { padding: 24px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); }
+.card:hover { border-color: #B9C2CE; }
+.card + .card { margin-top: 24px; }
+.card h3 { margin-top: 4px; font-size: 1.375rem; }
+.methods { max-width: none; color: var(--accent); font-size: .875rem; }
+.type { max-width: none; margin-top: 4px; }
+.card .scroll { margin-top: 16px; }
+.key { margin-top: 16px; }
+.card ul { margin: 4px 0 0; padding-left: 20px; }
+.card li { max-width: 60rem; }
+li, figcaption { text-wrap: pretty; }
+.tools { max-width: none; font-size: .875rem; font-style: italic; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 24px; max-width: none; }
+.card .tools, .card .links { margin-top: 12px; }
+
+/* Tables */
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9375rem; line-height: 1.5; background: var(--card); }
+caption { padding-bottom: 8px; font-size: .875rem; }
+th, td { padding: 7px 14px; border: 1px solid var(--border); text-align: left; vertical-align: top; overflow-wrap: normal; }
+thead th { background: var(--table-head); color: var(--heading); font-weight: 600; vertical-align: bottom; }
+tbody th { font-weight: 400; }
+.tech th:first-child { width: 200px; }
+.skills th:first-child { width: 290px; }
+.skills tbody th { color: var(--heading); font-weight: 600; }
+.scores th, .scores td, .c { text-align: center; }
+.r { text-align: right; }
+
+/* Figures (project pages only) */
+figure { max-width: 620px; margin: 0 auto; }
+figure.wide { max-width: 940px; }
+figure img { margin: 0 auto; }
+figcaption { max-width: 44rem; margin: 8px auto 0; font-size: .875rem; text-align: center; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: end; }
+
+/* Career */
+.career { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.entries { margin: 0; padding: 0; list-style: none; }
+.entries li { margin-top: 16px; }
+.entries .when { font-size: .875rem; }
+
+/* Contact: one row on laptops */
+.contact { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin: 0; padding: 0; list-style: none; }
+
+/* Project pages */
+.back { margin-bottom: 24px; }
+.subtitle { max-width: none; margin-top: 24px; font-size: 1.125rem; }
+.full > .tools { margin-top: 16px; }
+.full h1 { margin-top: 4px; }
+.full h2 { margin: 32px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); font-size: 1.375rem; }
+.full .scroll { margin: 16px 0; }
+.full ul { max-width: 44rem; margin: 16px 0; padding-left: 24px; }
+.full li + li { margin-top: 8px; }
+.full figure { margin: 32px auto; }
+.full .pair { margin: 32px 0; }
+.full .pair figure { margin: 0 auto; }
+.full figure .scroll { margin: 0; }
+.callout { margin: 24px 0; padding-left: 16px; border-left: 2px solid var(--accent); }
+.table-title { margin-top: 24px; }
+.note { font-size: .875rem; }
+.full > .links { margin-top: 12px; }
+.full tbody th { min-width: 110px; }
+.pager { display: flex; justify-content: space-between; gap: 24px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); }
+.pager span { display: block; color: var(--text); font-size: .875rem; }
+.pager .next { margin-left: auto; text-align: right; }
+
+.foot { padding: 24px 0 32px; border-top: 1px solid var(--border); font-size: .875rem; }
+
+/* Phones */
+@media (max-width: 720px) {
+  html { scroll-padding-top: 80px; }
+  .wrap { padding: 0 16px; }
+  h1 { font-size: 1.875rem; }
+  h2 { font-size: 1.4375rem; }
+  .menu ul { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0 16px; padding: 4px 0; }
+  .menu a { padding: 4px 0; }
+  main.wrap { padding-top: 24px; padding-bottom: 40px; }
+  .card table { font-size: .875rem; }
+  .scores th, .scores td { padding: 7px 6px; }
+  section + section { margin-top: 40px; }
+  .about, .interests, .career, .pair { grid-template-columns: 1fr; }
+  .about { gap: 24px; }
+  .interests { gap: 24px; }
+  .career { gap: 32px; }
+  .contact { flex-direction: column; }
+  .card { padding: 20px; }
+  .card h3 { font-size: 1.25rem; }
+  figure.wide img { width: 680px; max-width: none; }
+  .tech th:first-child { width: 110px; }
+  .skills th:first-child { width: 130px; }
+  table.wide { min-width: 560px; }
+  .pager { margin-top: 40px; }
+}
+
+@media (max-width: 400px) { .card table { font-size: .8125rem; } }
+
+/* Print */
+@media print {
+  @page { margin: 16mm; }
+  html { font-size: 12.5px; }
+  body { background: #FFFFFF; line-height: 1.5; }
+  th, td { padding: 5px 10px; }
+  .menu, .skip, .back, .pager, .button { display: none; }
+  .wrap { max-width: none; padding: 0; }
+  main.wrap { padding: 0; }
+  .foot { margin-top: 16px; padding: 8px 0 0; }
+  section + section { margin-top: 24px; }
+  h1, h2, h3, caption { break-after: avoid; }
+  .card, .pub, .entries li, figure, tr { break-inside: avoid; }
+  .card { padding: 16px; }
+  .scroll { overflow: visible; }
+}
