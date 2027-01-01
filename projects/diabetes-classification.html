@@ -26,7 +26,7 @@
 <p class="methods">Multilayer Perceptron (MLP)</p>
 <h1>Diabetes Prediction with a Neural Network</h1>
 <p class="type"><em>Binary classification</em></p>
-<p class="links"><a href="https://github.com/mdsoadsolaiman/Machine-Learning-and-Deep-Learning-Projects/tree/main/Diabetes-MLP-Classification" target="_blank" rel="noopener" aria-label="GitHub: Diabetes Prediction with a Neural Network">GitHub</a></p>
+<p class="links"><a href="https://github.com/mdsoadsolaiman/Machine-Learning-and-Deep-Learning-Projects/tree/main/Diabetes-MLP-Classification" target="_blank" rel="noopener" aria-label="GitHub: Diabetes Prediction with a Neural Network">GitHub</a> <a href="https://mdsoadsolaiman.github.io/Machine-Learning-and-Deep-Learning-Projects/Diabetes-MLP-Classification/reports/report.pdf" target="_blank" rel="noopener" aria-label="Report: Diabetes Prediction with a Neural Network (PDF)">Report</a></p>
 <p class="subtitle">Comparative Evaluation of Multilayer Perceptron Architectures</p>
 <p class="tools">PyTorch&nbsp;· Scikit-learn&nbsp;· Pandas&nbsp;· NumPy&nbsp;· Matplotlib</p>
 <p class="table-title"><strong>Test set performance</strong></p>
@@ -34,11 +34,11 @@
 <table class="data wide">
 <thead><tr><th scope="col">Model</th><th scope="col" class="c">ROC-AUC</th><th scope="col" class="c">Accuracy</th><th scope="col" class="c">Recall</th><th scope="col" class="c">Precision</th><th scope="col" class="c">F1-Score</th></tr></thead>
 <tbody>
-<tr><th scope="row">MLP 128 → 64</th><td class="c"><strong>0.843</strong></td><td class="c"><strong>72.6%</strong></td><td class="c"><strong>71.9%</strong></td><td class="c"><strong>61.2%</strong></td><td class="c"><strong>0.661</strong></td></tr>
+<tr><th scope="row">MLP 128 → 64</th><td class="c"><strong>0.848</strong></td><td class="c"><strong>74.5%</strong></td><td class="c"><strong>73.7%</strong></td><td class="c"><strong>63.6%</strong></td><td class="c"><strong>0.683</strong></td></tr>
 </tbody>
 </table>
 </div>
-<figure><img src="../assets/figures/diabetes-test-confusion-matrix.png" width="390" height="388" loading="lazy" alt="Test set confusion matrix. 70 true negatives, 26 false positives, 16 false negatives and 41 true positives."><figcaption>Test set confusion matrix (1: diabetes). 111 of 153 predictions are correct, which gives 72.6% accuracy.</figcaption></figure>
+<figure><img src="../assets/figures/diabetes-test-confusion-matrix.png" width="390" height="388" loading="lazy" alt="Test set confusion matrix. 72 true negatives, 24 false positives, 15 false negatives and 42 true positives."><figcaption>Test set confusion matrix (1: diabetes). 114 of 153 predictions are correct, which gives 74.5% accuracy.</figcaption></figure>
 <h2>Technical Implementation</h2>
 <div class="scroll">
 <table class="tech" role="table">
@@ -56,27 +56,27 @@
 </tbody>
 </table>
 </div>
-<figure><img src="../assets/figures/diabetes-loss-curve.png" width="589" height="390" loading="lazy" alt="Line chart of training and validation loss. Both fall quickly in the first ten epochs, then validation loss levels off while training loss keeps falling."><figcaption>Training and validation loss for the selected 128 → 64 model. Training stopped early, before the 80-epoch maximum.</figcaption></figure>
+<figure><img src="../assets/figures/diabetes-loss-curve.png" width="590" height="390" loading="lazy" alt="Line chart of training and validation loss. Both fall quickly in the first ten epochs, then validation loss levels off while training loss keeps falling."><figcaption>Training and validation loss for the selected 128 → 64 model. Training stopped early, before the 80-epoch maximum.</figcaption></figure>
 <h2>Architecture Comparison</h2>
 <div class="scroll" role="region" aria-label="Architecture Comparison" tabindex="0">
 <table class="data">
 <thead><tr><th scope="col">Hidden Layers</th><th scope="col" class="r">Val. Accuracy</th><th scope="col" class="r">Val. F1</th><th scope="col" class="r">Val. AUC</th></tr></thead>
 <tbody>
-<tr><th scope="row">32 → 16</th><td class="r">77.6%</td><td class="r">0.723</td><td class="r"><strong>0.864</strong></td></tr>
-<tr><th scope="row">64 → 32</th><td class="r">75.9%</td><td class="r">0.696</td><td class="r"><strong>0.864</strong></td></tr>
-<tr class="selected"><th scope="row"><strong>128 → 64 ✓</strong></th><td class="r"><strong>78.4%</strong></td><td class="r"><strong>0.731</strong></td><td class="r">0.861</td></tr>
+<tr><th scope="row">32 → 16</th><td class="r"><strong>79.3%</strong></td><td class="r"><strong>0.750</strong></td><td class="r">0.866</td></tr>
+<tr><th scope="row">64 → 32</th><td class="r">78.4%</td><td class="r">0.731</td><td class="r">0.863</td></tr>
+<tr class="selected"><th scope="row"><strong>128 → 64 ✓</strong></th><td class="r">77.6%</td><td class="r">0.717</td><td class="r"><strong>0.870</strong></td></tr>
 </tbody>
 </table>
 </div>
 <div class="pair">
-<figure><img src="../assets/figures/diabetes-roc-curve.png" width="590" height="390" loading="lazy" alt="ROC curve of the selected neural network on the validation set, well above the diagonal chance line, with an AUC of 0.861."><figcaption>Validation set ROC curve for the selected 128 → 64 model (AUC 0.861). The test set AUC is 0.843.</figcaption></figure>
-<figure><img src="../assets/figures/diabetes-validation-confusion-matrix.png" width="391" height="384" loading="lazy" alt="Validation set confusion matrix. 57 true negatives, 19 false positives, 6 false negatives and 34 true positives."><figcaption>Validation set confusion matrix for the selected 128 → 64 model (78.4% accuracy).</figcaption></figure>
+<figure><img src="../assets/figures/diabetes-roc-curve.png" width="590" height="390" loading="lazy" alt="ROC curve of the selected neural network on the validation set, well above the diagonal chance line, with an AUC of 0.870."><figcaption>Validation set ROC curve for the selected 128 → 64 model (AUC 0.870). The test set AUC is 0.848.</figcaption></figure>
+<figure><img src="../assets/figures/diabetes-validation-confusion-matrix.png" width="391" height="384" loading="lazy" alt="Validation set confusion matrix. 57 true negatives, 19 false positives, 7 false negatives and 33 true positives."><figcaption>Validation set confusion matrix for the selected 128 → 64 model (77.6% accuracy).</figcaption></figure>
 </div>
 <h2>Key Findings</h2>
 <ul>
-<li><strong>Model complexity:</strong> Increasing network width did not improve discrimination (validation AUC 0.861–0.864).</li>
+<li><strong>Model complexity:</strong> Increasing network width made little difference to discrimination (validation AUC 0.863–0.870).</li>
 <li><strong>Feature association:</strong> Glucose exhibited the strongest correlation with diabetes status (Pearson r = 0.48).</li>
-<li><strong>Model selection:</strong> The 128 → 64 architecture achieved the highest validation accuracy and F1-score.</li>
+<li><strong>Model selection:</strong> The 128 → 64 architecture was selected for the highest validation AUC (0.870), although 32 → 16 had higher validation accuracy and F1-score.</li>
 </ul>
 <figure><img src="../assets/figures/diabetes-correlation-heatmap.png" width="932" height="790" loading="lazy" alt="Correlation heatmap of eight clinical features and the diabetes outcome. Glucose has the highest correlation with the outcome at 0.48, followed by BMI at 0.27."><figcaption>Correlation between the clinical features and the outcome, raw data. Glucose has the strongest link with the outcome (0.48).</figcaption></figure>
 </article>
