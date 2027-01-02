@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Md Soad Solaiman | Academic Research Profile</title>
 <meta name="description" content="Academic research profile of Md Soad Solaiman, Master of Data Science: AI for housing affordability, machine learning projects, housing research and publications.">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -33,8 +36,8 @@
 <section id="projects" aria-labelledby="h-projects">
 <h2 id="h-projects">Research &amp; Projects</h2>
 <div class="tabs" role="tablist" aria-labelledby="h-projects" hidden>
-<button type="button" role="tab" id="tab-all" aria-controls="panel-ml-dl panel-housing panel-statistics panel-publications" aria-selected="false" data-name="All">All</button>
-<button type="button" role="tab" id="tab-ml-dl" aria-controls="panel-ml-dl" aria-selected="true" data-name="Applications of ML and DL">Applications of ML and DL</button>
+<button type="button" role="tab" id="tab-all" aria-controls="panel-ml-dl panel-housing panel-statistics panel-publications" aria-selected="true" data-name="All">All</button>
+<button type="button" role="tab" id="tab-ml-dl" aria-controls="panel-ml-dl" aria-selected="false" data-name="Applications of ML and DL">Applications of ML and DL</button>
 <button type="button" role="tab" id="tab-housing" aria-controls="panel-housing" aria-selected="false" data-name="Housing Research">Housing Research</button>
 <button type="button" role="tab" id="tab-statistics" aria-controls="panel-statistics" aria-selected="false" data-name="Statistical Projects in R">Statistical Projects in R</button>
 <button type="button" role="tab" id="tab-publications" aria-controls="panel-publications" aria-selected="false" data-name="Publications">Publications</button>
@@ -392,7 +395,7 @@
     var card = document.getElementById(hash);
     if (card && card.classList.contains("card")) {
       var last = lastCard(), own = card.closest(".panel").id.slice(6);
-      show(last.tab === "all" ? "all" : own);
+      show(last.tab && last.tab !== "all" ? own : "all");
       history.replaceState({ tab: open }, "", "#" + open);
       later(function () {
         if (last.id === card.id) window.scrollBy(0, card.getBoundingClientRect().top - last.top);
@@ -400,7 +403,7 @@
       });
       return;
     }
-    show(isTab ? hash : old || open || "ml-dl");
+    show(isTab ? hash : old || open || "all");
     if (!old) {
       history.replaceState({ tab: open }, "");
       if (isTab) later(function () { section.scrollIntoView(); });
